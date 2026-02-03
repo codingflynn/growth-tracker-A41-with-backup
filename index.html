@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Growth Tracker">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><rect width='180' height='180' fill='%23064e3b'/><text x='50%' y='50%' font-size='90' text-anchor='middle' dy='.3em'>🌲</text></svg>">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiR3Jvd3RoIFRyYWNrZXIiLCJzaG9ydF9uYW1lIjoiR3Jvd3RoIiwic3RhcnRfdXJsIjoiLi8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMDY0ZTNiIiwidGhlbWVfY29sb3IiOiIjMDY0ZTNiIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MiclM0UlM0NyZWN0IHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyBmaWxsPSclMjMwNjRlM2InLyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzkwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbSclM0UlRjAlOUYlOEMlQjIlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyUzRSUzQ3JlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIGZpbGw9JyUyMzA2NGUzYicvJTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNTAlMjUnIGZvbnQtc2l6ZT0nMjQwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbSclM0UlRjAlOUYlOEMlQjIlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
+    <title>🌲 My Growth Tracker</title>
+    <style>
+        html, body { height: 100%; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23064e3b' stroke-width='1'%3E%3Cpath d='M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63'/%3E%3Cpath d='M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764'/%3E%3Cpath d='M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880'/%3E%3C/g%3E%3Cg fill='%23065f46'%3E%3Ccircle cx='769' cy='229' r='5'/%3E%3Ccircle cx='539' cy='269' r='5'/%3E%3Ccircle cx='603' cy='493' r='5'/%3E%3Ccircle cx='731' cy='737' r='5'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(135deg, #1a4d2e 0%, #0f3d1f 100%);
+            background-blend-mode: overlay;
+            /* background-attachment: fixed removed for Android */
+            min-height: 100%; padding: 20px;
+        }
+        .container {
+            max-width: 1200px; margin: 0 auto;
+            background: rgba(34, 139, 87, 0.8);
+            /* backdrop-filter removed for Android */
+            border-radius: 20px; padding: 30px;
+            border: 2px solid rgba(5, 78, 59, 0.5);
+        }
+        h1 { color: white; font-size: 2rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab {
+            flex: 1; min-width: 120px; padding: 12px; background: rgba(220, 252, 231, 0.9);
+            border: 2px solid #065f46; border-radius: 8px; cursor: pointer;
+            font-weight: 600; color: #064e3b; text-align: center; transition: all 0.3s;
+        }
+        .tab.active { background: #065f46; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .input-section {
+            background: rgba(220, 252, 231, 0.95); padding: 20px;
+            border-radius: 12px; border: 2px solid #065f46; margin-bottom: 20px;
+        }
+        .input-group { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        input[type="text"] {
+            flex: 1; min-width: 200px; padding: 12px; border: 2px solid #047857;
+            border-radius: 8px; font-size: 1rem;
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            h1 { font-size: 1.5rem; }
+            .input-group { flex-direction: column; gap: 8px; }
+            .input-group input, .input-group select, .input-group button { 
+                width: 100% !important; 
+                min-width: 100% !important;
+                max-width: 100% !important;
+                flex: none !important;
+            }
+            .task { padding: 15px; }
+            .task-text { font-size: 0.85rem; min-width: 100%; }
+            .days-grid { gap: 4px; }
+            .day-box { padding: 4px 2px; }
+            .day-label { font-size: 0.65rem; }
+            .small-input { font-size: 0.75rem; padding: 3px 1px; }
+            .stat-box { font-size: 0.8rem; padding: 4px 8px; }
+            .section-text { font-size: 0.9rem; }
+            .tab { font-size: 0.85rem; padding: 10px; min-width: 80px; }
+        }
+        .task-list {
+            background: rgba(220, 252, 231, 0.95); padding: 20px;
+            border-radius: 12px; border: 2px solid #065f46;
+        }
+        .task {
+            background: rgba(255, 255, 255, 0.9); padding: 20px;
+            border-radius: 8px; border: 2px solid #10b981; margin-bottom: 15px;
+        }
+        .task-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        .task-text { 
+            flex: 1; 
+            font-weight: 600; 
+            color: #064e3b; 
+            font-size: 0.95rem; 
+            min-width: 200px; 
+            word-wrap: break-word; 
+            overflow-wrap: break-word;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        @media (max-width: 768px) {
+            .task-text {
+                min-width: 100%;
+                max-width: 100%;
+                font-size: 0.85rem;
+            }
+        }
+        .task-details { display: block; }
+        /* No collapsing on mobile - always show everything for stability */
+        .task-stats { display: flex; gap: 15px; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
+        .stat-value { font-weight: 700; color: #065f46; }
+        .encouragement { font-weight: 600; }
+        .success { color: #059669; }
+        .warning { color: #d97706; }
+        .days-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, minmax(0, 1fr)); 
+    gap: 6px; 
+    margin-bottom: 15px; 
+}
+        @media (max-width: 768px) {
+            .days-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 3px;
+            }
+            .day-box {
+                padding: 3px 1px;
+                gap: 2px;
+            }
+            .day-label {
+                font-size: 0.65rem;
+            }
+            .small-input {
+                font-size: 0.7rem !important;
+                padding: 2px 1px !important;
+                min-width: 30px !important;
+                width: 100% !important;
+            }
+            input[type="checkbox"] {
+                width: 16px !important;
+                height: 16px !important;
+            }
+            .indicator {
+                font-size: 0.8rem !important;
+            }
+        }
+        .day-box {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    gap: 5px; 
+    padding: 6px 2px; 
+    background: white;
+    border: 1px solid #10b981; 
+    border-radius: 6px; 
+    min-width: 0;
+    overflow: hidden;
+}
+        .day-label { font-size: 0.75rem; font-weight: 600; color: #047857; }
+        input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
+        
+.small-input {
+    width: 100%; 
+    max-width: 100%;
+    padding: 4px 2px; 
+    text-align: center; 
+    border: 1px solid #d1d5db;
+    border-radius: 4px; 
+    font-size: 0.8rem;
+    box-sizing: border-box;
+}
+        .indicator { font-size: 1rem; height: 16px; }
+        .notes-section {
+            margin-top: 10px; padding: 10px; background: #fef3c7;
+            border: 1px solid #f59e0b; border-radius: 6px;
+        }
+        .notes-header { font-size: 0.75rem; font-weight: 600; color: #92400e; margin-bottom: 5px; }
+        textarea {
+            width: 100%; padding: 8px; border: 1px solid #fbbf24;
+            border-radius: 4px; font-family: inherit; font-size: 0.9rem; 
+            resize: vertical; min-height: 60px;
+        }
+        textarea:focus {
+            min-height: 80px;
+        }
+        button {
+            padding: 12px 24px; background: #065f46; color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 600; transition: background 0.3s;
+        }
+        button:hover { background: #064e3b; }
+        .delete-btn { padding: 6px 12px; font-size: 0.85rem; background: #dc2626; }
+        .delete-btn:hover { background: #b91c1c; }
+        .view-btn { padding: 6px 12px; font-size: 0.85rem; background: #2563eb; }
+        .view-btn:hover { background: #1d4ed8; }
+        .delete-confirm {
+            background: #fee2e2; border: 2px solid #dc2626;
+            padding: 15px; border-radius: 8px; margin-bottom: 15px;
+        }
+        .confirm-title {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 700; color: #991b1b; margin-bottom: 10px;
+        }
+        .confirm-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .multi-checkbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .progress-report {
+            margin-top: 50px; padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px; border: 2px solid #065f46;
+        }
+        .report-title { font-size: 1.3rem; font-weight: 700; color: #ffffff; margin-bottom: 20px; text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .report-section { padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px solid; }
+        .success-section { background: #d1fae5; border-color: #10b981; }
+        .career-section { background: #dbeafe; border-color: #3b82f6; }
+        .growth-section { background: #fef3c7; border-color: #f59e0b; }
+        .insights-section { background: #e9d5ff; border-color: #a855f7; }
+        .comparison-section { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border: 2px solid #a855f7; }
+        .motivation-section {
+            background: linear-gradient(to right, #d1fae5, #a7f3d0);
+            border-color: #059669;
+        }
+        .section-title { font-weight: 700; margin-bottom: 12px; font-size: 1.1rem; color: #1f2937; }
+        .section-text { font-size: 0.9rem; color: #374151; line-height: 1.5; }
+        .archive-item { margin-bottom: 15px; padding: 15px; background: white; border-radius: 8px; border: 2px solid #10b981; }
+        .archive-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .archive-title { font-weight: 700; color: #065f46; }
+        .archive-date { color: #6b7280; font-size: 0.9rem; }
+        .archive-preview { padding: 10px; background: #f0fdf4; border-radius: 6px; margin-top: 10px; }
+        .modal {
+            display: none; position: absolute; top: 0; left: 0; right: 0; min-height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1000; padding: 20px;
+        }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content {
+            background: white; border-radius: 12px; padding: 30px;
+            max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-size: 1.5rem; font-weight: 700; color: #065f46; }
+        .close-btn { font-size: 1.5rem; cursor: pointer; color: #6b7280; }
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            h1 { font-size: 1.5rem; }
+            .days-grid { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌲 My Growth Tracker</h1>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('weekly')">Weekly</div>
+            <div class="tab" onclick="switchTab('monthly')">Monthly</div>
+            <div class="tab" onclick="switchTab('yearly')">Yearly</div>
+            <div class="tab" onclick="switchTab('archive')">Archive</div>
+        </div>
+        <div class="input-section">
+            <div class="input-group" id="addTaskSection">
+                <input type="text" id="newTaskInput" placeholder="Add a new task..." onkeypress="if(event.key==='Enter') addTask()">
+                <select id="taskTypeSelector" style="padding: 12px; border: 2px solid #047857; border-radius: 8px; font-size: 1rem; background: white; display: none;">
+                    <option value="checkbox">Checkbox (days per week)</option>
+                    <option value="time-input">Hours Tracking (weekly total)</option>
+                    <option value="weekly-total">Weekly Total Tracking</option>
+                </select>
+                <select id="goalDirectionSelector" style="padding: 12px; border: 2px solid #047857; border-radius: 8px; font-size: 1rem; background: white; display: none;">
+                    <option value="below">✓ Staying below goal</option>
+                    <option value="above">✓ Exceeding goal</option>
+                </select>
+                <input type="number" id="dailyGoalInput" placeholder="Daily goal" min="0" style="width: 120px; padding: 12px; border: 2px solid #047857; border-radius: 8px; font-size: 1rem; display: none;">
+                <input type="number" id="goalInput" placeholder="Goal" min="0" max="168" style="width: 100px; padding: 12px; border: 2px solid #047857; border-radius: 8px; font-size: 1rem; display: none;">
+                <button onclick="addTask()">➕ Add Task</button>
+            </div>
+            <button onclick="archiveCurrentView()" style="width: 100%; background: #d97706;">
+                📦 Archive Current View
+            </button>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button onclick="backupData()" style="flex: 1; background: #059669; padding: 10px;">
+                    💾 Backup Data
+                </button>
+                <button onclick="document.getElementById('restoreInput').click()" style="flex: 1; background: #0284c7; padding: 10px;">
+                    📥 Restore Backup
+                </button>
+            </div>
+            <input type="file" id="restoreInput" accept=".json" style="display: none;" onchange="restoreData(event)">
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div id="progressReportSection" style="display:none;">
+            <button onclick="refreshProgressReport()" style="width: 100%; padding: 15px; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-bottom: 20px;">
+                📊 Generate Progress Report
+            </button>
+            <div id="progressReport"></div>
+        </div>
+    </div>
+
+    <div id="archiveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Archive Preview</div>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        let data = { weekly: [], monthly: [], yearly: [] };
+        let archived = [];
+        let deletedCategories = [];
+        let healthNotes = '';
+        let view = 'weekly';
+        let deleteId = null;
+        let deleteArchiveIdx = null;
+        const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+        const defaultWeekly = [
+            {id:1,text:'8 Hours Career Work/Learning/Upskilling',type:'time-input',goalHours:8,weeklyProgress:Array(7).fill(''),notes:''},
+            {id:2,text:'2 Hours Death Management/Planning',type:'time-input',goalHours:2,weeklyProgress:Array(7).fill(''),notes:''},
+            {id:3,text:'Maximum 90 Minutes "Useless Screen Time" Daily',type:'screen-time',weeklyProgress:Array(7).fill(''),notes:''},
+            {id:4,text:'Total Drinks/Week (Goal: <15)',type:'drinks',weeklyProgress:Array(7).fill(''),notes:''},
+            {id:5,text:'Exercise/Yoga/Meditation (Goal: ≥4x/week)',type:'checkbox',minDays:4,weeklyProgress:Array(7).fill(false),notes:''},
+            {id:6,text:'10 Min Skincare Daily (Goal: ≥5x/week)',type:'checkbox',minDays:5,weeklyProgress:Array(7).fill(false),notes:''},
+            {id:7,text:'Food Prep/Meal Planning/Vacuuming/Laundry/Household Work (Goal: ≥3x/week)',type:'checkbox',minDays:3,weeklyProgress:Array(7).fill(false),notes:''},
+            {id:8,text:'Writing/Art (Goal: ≥2x/week)',type:'checkbox',minDays:2,weeklyProgress:Array(7).fill(false),notes:''},
+            {id:9,text:'7-10 Hours Sleep/Night',type:'sleep',weeklyProgress:Array(7).fill(''),notes:''},
+            {id:10,text:'Sex/Relationship Time (Goal: ≥2x/week)',type:'checkbox',minDays:2,weeklyProgress:Array(7).fill(false),notes:''},
+            {id:11,text:'Friendship Meetups (Goal: 1-2x/week)',type:'friendship',weeklyProgress:Array(7).fill(false),notes:''}
+        ];
+
+        const defaultMonthly = [
+            {id:101,text:'Financial Talk & Invest in Gold/ETFs',completed:false,notes:''},
+            {id:102,text:'1x Half-Day Date/Fun',completed:false,notes:''},
+            {id:103,text:'1x Long Walk or Metal Detecting',completed:false,notes:''},
+            {id:104,text:'1x Movie Night',completed:false,notes:''},
+            {id:105,text:'Re-Evaluate Goals/Progress',completed:false,notes:''},
+            {id:106,text:'Pill Refill',completed:false,notes:''},
+            {id:107,text:'Food Prep/Long-Term Meal Planning',completed:false,notes:''},
+            {id:108,text:'Call Grandma/Grandparents',completed:false,notes:''},
+            {id:109,text:'1x Bigger Cleaning Project',completed:false,notes:''}
+        ];
+
+        const defaultYearly = [
+            {id:201,text:'Kara Taxes (US)',completed:false,notes:''},
+            {id:202,text:'Kara Taxes (DE)',completed:false,notes:''},
+            {id:203,text:'Thorsten Taxes (DE)',completed:false,notes:''},
+            {id:204,text:'Haircut',completed:false,notes:''},
+            {id:205,text:'Sleep Study',completed:false,notes:''},
+            {id:206,text:'Doctors',type:'multi-checkbox',subItems:['GP','Dentist','Gyno','Neuro'],completed:[false,false,false,false],notes:''},
+            {id:207,text:'Vacation Planning',type:'multi-checkbox',subItems:['#1','#2'],completed:[false,false],notes:''},
+            {id:208,text:'Travel',type:'multi-checkbox',subItems:['#1','#2','#3'],completed:[false,false,false],notes:''},
+            {id:209,text:'Ogüz -- Internet/Phone Price Check',completed:false,notes:''},
+            {id:210,text:'Update 2026 Financial Progress',completed:false,notes:''},
+            {id:211,text:'Back-Up (Print?) Photos',completed:false,notes:''},
+            {id:212,text:'Back-UP Gratitude Journal',completed:false,notes:''},
+            {id:213,text:'Annual Goals List for 2027',completed:false,notes:''},
+            {id:214,text:'ONE Big Educational or Career Step',completed:false,notes:''}
+        ];
+
+        function load() {
+            const saved = localStorage.getItem('growth-final-v9');
+            if (saved) {
+                data = JSON.parse(saved);
+            } else {
+                data = {weekly:defaultWeekly,monthly:defaultMonthly,yearly:defaultYearly};
+                save();
+            }
+            const arch = localStorage.getItem('growth-archive-v9');
+            if (arch) archived = JSON.parse(arch);
+            const deleted = localStorage.getItem('growth-deleted-v9');
+            if (deleted) deletedCategories = JSON.parse(deleted);
+            const health = localStorage.getItem('growth-health-notes-v9');
+            if (health) healthNotes = health;
+            render(true); // Initial load needs progress report
+        }
+
+        function save() {
+            localStorage.setItem('growth-final-v9', JSON.stringify(data));
+            localStorage.setItem('growth-archive-v9', JSON.stringify(archived));
+            localStorage.setItem('growth-deleted-v9', JSON.stringify(deletedCategories));
+            localStorage.setItem('growth-health-notes-v9', healthNotes);
+        }
+
+        function parseTime(text) {
+            if (!text || !text.trim()) return 0;
+            const t = text.toLowerCase().trim();
+            const h = t.match(/(\d+\.?\d*)\s*h/);
+            const m = t.match(/(\d+\.?\d*)\s*m/);
+            let hours = 0;
+            if (h) hours += parseFloat(h[1]);
+            if (m) hours += parseFloat(m[1]) / 60;
+            if (!h && !m) {
+                const n = parseFloat(t);
+                if (!isNaN(n)) hours = n;
+            }
+            return hours;
+        }
+
+        function parseNumber(text) {
+            const n = parseFloat(text);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function calculateStats(todo) {
+            if (todo.type === 'time-input') {
+                const total = todo.weeklyProgress.reduce((s,v) => s + parseTime(v), 0);
+                return {value:`${total.toFixed(1)}h / ${todo.goalHours}h`,isPassing:total>=todo.goalHours,totalHours:total,goalHours:todo.goalHours};
+            } else if (todo.type === 'weekly-total') {
+                const total = todo.weeklyProgress.reduce((s,v) => s + parseNumber(v), 0);
+                const direction = todo.goalDirection || 'below';
+                const isPassing = direction === 'below' ? total <= todo.weeklyGoal : total >= todo.weeklyGoal;
+                return {value:`${total} / ${todo.weeklyGoal} goal`,isPassing:isPassing,total};
+            } else if (todo.type === 'screen-time') {
+                const totalMin = todo.weeklyProgress.reduce((s,v) => s + parseTime(v)*60, 0);
+                const totalH = totalMin / 60;
+                return {value:`${totalH.toFixed(1)}h total`,isPassing:totalH<=10.5,totalHours:totalH};
+            } else if (todo.type === 'drinks') {
+                const total = todo.weeklyProgress.reduce((s,v) => s + parseNumber(v), 0);
+                return {value:`${total} drinks`,isPassing:total<=15,total};
+            } else if (todo.type === 'sleep') {
+                const pass = todo.weeklyProgress.filter(v => {
+                    const h = parseTime(v);
+                    return h >= 7 && h <= 10;
+                }).length;
+                return {value:`${pass}/7 good nights`,isPassing:pass>=5,passDays:pass};
+            } else if (todo.type === 'friendship') {
+                const count = todo.weeklyProgress.filter(Boolean).length;
+                return {value:`${count}x meetups`,isPassing:count>=1&&count<=2,count};
+            } else if (todo.type === 'checkbox') {
+                const count = todo.weeklyProgress.filter(Boolean).length;
+                return {value:`${count}/${todo.minDays}+ days`,isPassing:count>=todo.minDays,count,minDays:todo.minDays};
+            }
+            return {value:'',isPassing:false};
+        }
+
+        function getEncouragement(todo) {
+            const stats = calculateStats(todo);
+            if (todo.type === 'weekly-total') {
+                // Check if meeting weekly goal based on direction
+                const direction = todo.goalDirection || 'below';
+                if (direction === 'below') {
+                    // Good if staying below weekly goal (like drinks)
+                    return stats.isPassing ? {text:'✨ Great job!',className:'success'} : {text:"💪 Let's stay under goal!",className:'warning'};
+                } else {
+                    // Good if exceeding weekly goal (like exercise)
+                    return stats.isPassing ? {text:'✨ Great job!',className:'success'} : {text:"💪 Keep pushing!",className:'warning'};
+                }
+            } else if (todo.type === 'screen-time') {
+                // Check if weekly total exceeds 15 hours (900 minutes)
+                const totalMin = todo.weeklyProgress.reduce((s,v) => s + parseTime(v)*60, 0);
+                if (totalMin > 900) {
+                    return {text:"💪 Let's aim for less screen time next week!",className:'warning'};
+                }
+                return stats.isPassing ? {text:'✨ Great job!',className:'success'} : {text:'💪 Keep going!',className:'warning'};
+            } else if (todo.type === 'drinks') {
+                return stats.isPassing ? {text:'✨ Great job!',className:'success'} : {text:"💪 Let's try again next week!",className:'warning'};
+            } else if (todo.type === 'friendship') {
+                const c = stats.count;
+                if (c>=1&&c<=2) return {text:'✨ Great balance!',className:'success'};
+                else if (c>2) return {text:'🎯 Remember to prioritize your goals!',className:'warning'};
+                else return {text:'💪 Keep going!',className:'warning'};
+            }
+            return stats.isPassing ? {text:'✨ Great job!',className:'success'} : {text:'💪 Keep going!',className:'warning'};
+        }
+
+        function generateProgressReport() {
+            if (view !== 'weekly') return '';
+            
+            const tasks = data.weekly;
+            if (tasks.length === 0) return '';
+            
+            const stats = tasks.map(t => ({name:t.text,task:t,...calculateStats(t)}));
+            const succ = stats.filter(s => s.isPassing);
+            const imp = stats.filter(s => !s.isPassing);
+            const car = stats.find(s => s.name.includes('Career'));
+            const exe = stats.find(s => s.name.includes('Exercise'));
+            const drk = stats.find(s => s.name.includes('Drinks'));
+            const slp = stats.find(s => s.name.includes('Sleep'));
+            const fri = stats.find(s => s.name.includes('Friendship'));
+            const rel = stats.find(s => s.name.includes('Sex') || s.name.includes('Relationship'));
+            
+            // Get last week's data from archive for comparison
+            let lastWeekStats = null;
+            if (archived.length > 0) {
+                const lastWeekArchive = archived.filter(a => a.type === 'weekly').slice(-1)[0];
+                if (lastWeekArchive) {
+                    lastWeekStats = lastWeekArchive.data.map(t => ({name:t.text,...calculateStats(t)}));
+                }
+            }
+            
+            let html = '<div class="report-title">📊 Weekly Progress Report</div>';
+            
+            // Use week number to vary language (based on date)
+            const weekNum = Math.floor((new Date().getTime() / (7 * 24 * 60 * 60 * 1000))) % 4;
+            
+            // COMBINED: Top Highlights - wins + week-over-week changes
+            let highlights = [];
+            
+            // Add top wins (passing goals)
+            succ.slice(0, 2).forEach(s => {
+                highlights.push({
+                    text: '<span class="highlight">' + s.name.split('(')[0].trim() + '</span> ✓',
+                    isWin: true,
+                    priority: 1
+                });
+            });
+            
+            // Calculate week-over-week changes and find biggest ones
+            if (lastWeekStats) {
+                let changes = [];
+                stats.forEach(s => {
+                    const lastWeek = lastWeekStats.find(l => l.name === s.name);
+                    if (!lastWeek) return;
+                    
+                    if (s.task.type === 'time-input') {
+                        const diff = s.totalHours - lastWeek.totalHours;
+                        if (Math.abs(diff) >= 0.5) {
+                            changes.push({
+                                name: s.name.split('(')[0].trim(),
+                                diff: diff,
+                                absDiff: Math.abs(diff),
+                                text: (diff > 0 ? '↑ ' : '↓ ') + Math.abs(diff).toFixed(1) + 'h',
+                                isImprovement: diff > 0
+                            });
+                        }
+                    } else if (s.task.type === 'checkbox') {
+                        const currCount = s.task.weeklyProgress.filter(Boolean).length;
+                        const lastCount = lastWeek.count || 0;
+                        const diff = currCount - lastCount;
+                        if (diff !== 0) {
+                            changes.push({
+                                name: s.name.split('(')[0].trim(),
+                                diff: diff,
+                                absDiff: Math.abs(diff),
+                                text: (diff > 0 ? '↑ ' : '↓ ') + Math.abs(diff) + ' day' + (Math.abs(diff) > 1 ? 's' : ''),
+                                isImprovement: diff > 0
+                            });
+                        }
+                    } else if (s.task.type === 'drinks') {
+                        const diff = s.total - lastWeek.total;
+                        if (diff !== 0) {
+                            changes.push({
+                                name: s.name.split('(')[0].trim(),
+                                diff: diff,
+                                absDiff: Math.abs(diff),
+                                text: (diff < 0 ? '↑ ' : '↓ ') + Math.abs(diff) + ' fewer',
+                                isImprovement: diff < 0
+                            });
+                        }
+                    }
+                });
+                
+                // Sort by biggest change and take top 2
+                changes.sort((a, b) => b.absDiff - a.absDiff);
+                changes.slice(0, 2).forEach(c => {
+                    highlights.push({
+                        text: '<span class="highlight">' + c.name + '</span> ' + c.text,
+                        isWin: c.isImprovement,
+                        priority: 2
+                    });
+                });
+            }
+            
+            // Build combined section
+            if (highlights.length > 0) {
+                const pct = Math.round((succ.length/stats.length)*100);
+                let highlightText = 'You are hitting <strong>' + pct + '%</strong> of your goals! Here is what stands out:<br><br>';
+                highlights.forEach(h => {
+                    highlightText += (h.isWin ? '🌟 ' : '📊 ') + h.text + '<br>';
+                });
+                
+                html += '<div class="report-section success-section">' +
+                    '<div class="section-title">✨ This Week\'s Highlights</div>' +
+                    '<div class="section-text">' + highlightText + '</div></div>';
+            } else {
+                html += '<div class="report-section success-section">' +
+                    '<div class="section-title">✨ This Week\'s Highlights</div>' +
+                    '<div class="section-text">This week is a fresh start - every journey begins with a single step. You have got this! 🌱</div></div>';
+            }
+            
+            // Career spotlight with varied language
+            if (car) {
+                const pct = Math.round((car.totalHours/car.goalHours)*100);
+                let carText;
+                if (car.isPassing) {
+                    const passingMessages = [
+                        ' - that is <span class="highlight">' + pct + '% completion</span>! Fantastic dedication! You are investing in your future! 🎯',
+                        ' - <span class="highlight">' + pct + '% of your goal</span>! Excellent commitment! Your future self will thank you! 🚀',
+                        ' - a solid <span class="highlight">' + pct + '%</span>! Outstanding effort! This is how you build a career! 💼',
+                        ' - <span class="highlight">' + pct + '% achieved</span>! Impressive focus! You are making real progress! ⭐'
+                    ];
+                    carText = passingMessages[weekNum];
+                } else {
+                    const notPassingMessages = [
+                        '. You are ' + (car.goalHours-car.totalHours).toFixed(1) + ' hours away from your ' + car.goalHours + 'h goal - that is <span class="highlight">' + pct + '% completion</span>. One more focused session and you will hit your target! 📈',
+                        '. Just ' + (car.goalHours-car.totalHours).toFixed(1) + ' more hours to reach your ' + car.goalHours + 'h goal! You are at <span class="highlight">' + pct + '%</span> - so close! 🎯',
+                        '. At <span class="highlight">' + pct + '%</span>, you are ' + (car.goalHours-car.totalHours).toFixed(1) + 'h from your ' + car.goalHours + 'h target. You can close this gap! 💪',
+                        '. <span class="highlight">' + pct + '% there</span> - only ' + (car.goalHours-car.totalHours).toFixed(1) + ' hours to go! Finish strong! 🔥'
+                    ];
+                    carText = notPassingMessages[weekNum];
+                }
+                
+                html += '<div class="report-section career-section">' +
+                    '<div class="section-title">💼 Career Development Spotlight</div>' +
+                    '<div class="section-text">You logged <span class="highlight">' + car.totalHours.toFixed(1) + ' hours</span> of career work this week' + carText + '</div></div>';
+            }
+            
+            
+            // Growth opportunities
+            if (imp.length > 0) {
+                const impText = imp.length > 2 ? 'Plus ' + (imp.length - 2) + ' other area' + (imp.length > 3 ? 's' : '') + ' where you can improve. ' : '';
+                const motivText = succ.length > 0 ?
+                    'Remember: you are already succeeding in ' + succ.length + ' area' + (succ.length > 1 ? 's' : '') + ' - you can absolutely do the same here!' :
+                    'Every expert was once a beginner. Start small!';
+                
+                html += '<div class="report-section growth-section">' +
+                    '<div class="section-title">🎯 Growth Opportunities</div>' +
+                    '<div class="section-text">Let us focus on strengthening ' + imp.slice(0,2).map(s => '<span class="warning">' + s.name.split('(')[0].trim() + '</span>').join(' and ') + '. ' + impText + 'These are the areas where small adjustments can make a big difference. ' + motivText + ' 🌿</div></div>';
+            }
+            
+            // Quick insights
+            html += '<div class="report-section insights-section"><div class="section-title">💡 Quick Insights</div><div class="section-text">';
+            if (exe) html += '🏃 <strong>Exercise:</strong> ' + exe.count + ' day' + (exe.count !== 1 ? 's' : '') + ' completed ' + (exe.isPassing ? '- Excellent! You exceeded your goal!' : '- Keep building this habit!') + '<br>';
+            if (drk) html += '🥤 <strong>Drinks:</strong> ' + drk.total + ' total ' + (drk.isPassing ? '- Great moderation! Under your goal!' : '- Aim lower next week!') + '<br>';
+            if (slp) html += '😴 <strong>Sleep:</strong> ' + slp.value + ' ' + (slp.isPassing ? '- Perfect! Right in your target range!' : '- Try to get closer to 7-10h range!') + '<br>';
+            if (fri) {
+                let friMsg = fri.count + ' meetup' + (fri.count !== 1 ? 's' : '') + ' ';
+                if (fri.count > 2) friMsg += '- Remember to focus on YOUR goals this week!';
+                else if (fri.isPassing) friMsg += '- Great balance!';
+                else friMsg += '- Consider reaching out this week!';
+                html += '🤝 <strong>Friendships:</strong> ' + friMsg + '<br>';
+            }
+            if (rel) html += '💝 <strong>Relationship:</strong> ' + rel.count + ' session' + (rel.count !== 1 ? 's' : '') + ' ' + (rel.isPassing ? '- Nurturing your connection!' : '- Make time for intimacy!') + '<br>';
+            html += '<br>📊 <strong>Overall completion rate: ' + Math.round((succ.length/stats.length)*100) + '%</strong> - You are hitting ' + succ.length + ' out of ' + stats.length + ' goals!</div></div>';
+            
+            // Motivation
+            // Motivation message with variety
+            const pct = Math.round((succ.length/stats.length)*100);
+            let motivMsg;
+            if (succ.length >= stats.length * 0.7) {
+                const highMessages = [
+                    'Look at what you have accomplished! You are hitting ' + pct + '% of your goals - that is outstanding! You are not just setting goals, you are crushing them. This kind of consistency is what transforms lives. Keep this fire burning! 🔥💚',
+                    'Absolutely phenomenal! At ' + pct + '%, you are dominating your goals this week! This is the kind of discipline that creates lasting change. You are becoming the person you want to be! 🌟💚',
+                    'Wow! ' + pct + '% success rate - you are on another level right now! This consistency is building the foundation for everything you want to achieve. Keep riding this wave! 🚀💚',
+                    'Incredible dedication! ' + pct + '% of your goals achieved - you are proving to yourself what you are capable of! This momentum is powerful. Let it carry you forward! ⚡💚'
+                ];
+                motivMsg = highMessages[weekNum];
+            } else if (succ.length >= stats.length * 0.5) {
+                const midMessages = [
+                    'You are making solid progress - hitting ' + pct + '% of your goals! Every habit you are building now is an investment in your future self. Progress is not about perfection; it is about showing up, and you are absolutely showing up. Keep going! 💪💚',
+                    'Strong work this week! ' + pct + '% completion shows real commitment. You are building habits that will last a lifetime. Each small win compounds into something bigger. Stay consistent! 🌿💚',
+                    'Nice momentum at ' + pct + '%! You are proving you can stick with it. Remember, sustainable progress beats perfect execution every time. You are doing great! 💫💚',
+                    'Solid effort! ' + pct + '% is real progress. You are showing up for yourself, and that matters more than you know. Keep building on this foundation! 🌱💚'
+                ];
+                motivMsg = midMessages[weekNum];
+            } else {
+                const lowMessages = [
+                    'This week might feel challenging, but remember: every master was once a beginner. You are ' + pct + '% there, and that is ' + succ.length + ' area' + (succ.length > 1 ? 's' : '') + ' where you are already winning! Small steps lead to big changes. Tomorrow is a new day, and you have got this! 🌱💚',
+                    'Every journey has ups and downs. At ' + pct + '%, you are still moving forward in ' + succ.length + ' area' + (succ.length > 1 ? 's' : '') + '. That counts! Learn from this week and come back stronger. Growth is not linear! 💚🌿',
+                    'Tough week? That is okay! You are still winning in ' + succ.length + ' area' + (succ.length > 1 ? 's' : '') + '. Use this as data, not judgment. Each attempt teaches you something. Reset and try again! 🌱✨',
+                    'At ' + pct + '%, this week is a learning opportunity. You succeeded in ' + succ.length + ' area' + (succ.length > 1 ? 's' : '') + ' - build on that! Progress is messy, and that is normal. Keep showing up! 💪🌿'
+                ];
+                motivMsg = lowMessages[weekNum];
+            }
+            
+            // Add weekly horoscope - changes each week based on weekNum
+            const horoscopes = [
+                '🔮 <strong>This Week\'s Energy:</strong> I see positive career and relationship changes in your future! New opportunities are approaching - stay open and ready.',
+                '🔮 <strong>This Week\'s Energy:</strong> Your dedication is about to pay off in unexpected ways. Trust the process and keep moving forward with confidence!',
+                '🔮 <strong>This Week\'s Energy:</strong> Creative breakthroughs and personal growth are aligned in your stars this week. Embrace new possibilities!',
+                '🔮 <strong>This Week\'s Energy:</strong> Balance and harmony are coming your way. Focus on what brings you joy, and success will follow naturally!'
+            ];
+            motivMsg += '<br><br>' + horoscopes[weekNum];
+            
+            html += '<div class="report-section motivation-section"><div class="section-title">✨ Your Momentum Message</div><div class="section-text">' + motivMsg + '</div></div>';
+            
+            return html;
+        }
+
+        function switchTab(v) {
+            view = v;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const addSection = document.getElementById('addTaskSection');
+            const typeSelector = document.getElementById('taskTypeSelector');
+            const goalInput = document.getElementById('goalInput');
+            
+            if (v === 'archive') {
+                addSection.style.display = 'none';
+            } else {
+                addSection.style.display = 'flex';
+                
+                // Show type selector only for weekly view
+                if (v === 'weekly') {
+                    typeSelector.style.display = 'block';
+                    updateGoalInputVisibility();
+                } else {
+                    typeSelector.style.display = 'none';
+                    goalInput.style.display = 'none';
+                }
+            }
+            
+            render();
+        }
+        
+        function updateGoalInputVisibility() {
+            const typeSelector = document.getElementById('taskTypeSelector');
+            const goalInput = document.getElementById('goalInput');
+            const dailyGoalInput = document.getElementById('dailyGoalInput');
+            const directionSelector = document.getElementById('goalDirectionSelector');
+            const selectedType = typeSelector.value;
+            
+            if (selectedType === 'checkbox') {
+                goalInput.style.display = 'block';
+                goalInput.placeholder = 'Min days';
+                dailyGoalInput.style.display = 'none';
+                directionSelector.style.display = 'none';
+            } else if (selectedType === 'time-input') {
+                goalInput.style.display = 'block';
+                goalInput.placeholder = 'Hours';
+                dailyGoalInput.style.display = 'none';
+                directionSelector.style.display = 'none';
+            } else if (selectedType === 'weekly-total') {
+                dailyGoalInput.style.display = 'block';
+                goalInput.style.display = 'block';
+                goalInput.placeholder = 'Weekly goal';
+                directionSelector.style.display = 'block';
+            } else {
+                goalInput.style.display = 'none';
+                dailyGoalInput.style.display = 'none';
+                directionSelector.style.display = 'none';
+            }
+        }
+
+        function addTask() {
+            if (view === 'archive') return;
+            
+            const input = document.getElementById('newTaskInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const newTask = {
+                id: Date.now(),
+                text: text,
+                notes: ''
+            };
+
+            if (view === 'weekly') {
+                const typeSelector = document.getElementById('taskTypeSelector');
+                const goalInput = document.getElementById('goalInput');
+                const dailyGoalInput = document.getElementById('dailyGoalInput');
+                const directionSelector = document.getElementById('goalDirectionSelector');
+                const selectedType = typeSelector.value;
+                const weeklyGoal = parseInt(goalInput.value) || 0;
+                const dailyGoal = parseInt(dailyGoalInput.value) || 0;
+                const direction = directionSelector.value;
+                
+                newTask.type = selectedType;
+                
+                if (selectedType === 'checkbox') {
+                    newTask.weeklyProgress = Array(7).fill(false);
+                    if (weeklyGoal > 0 && weeklyGoal <= 7) {
+                        newTask.minDays = weeklyGoal;
+                    }
+                } else if (selectedType === 'time-input') {
+                    newTask.weeklyProgress = Array(7).fill('');
+                    newTask.goalHours = weeklyGoal > 0 ? weeklyGoal : 8;
+                } else if (selectedType === 'weekly-total') {
+                    newTask.weeklyProgress = Array(7).fill('');
+                    newTask.dailyGoal = dailyGoal > 0 ? dailyGoal : 3;
+                    newTask.weeklyGoal = weeklyGoal > 0 ? weeklyGoal : 15;
+                    newTask.goalDirection = direction; // 'below' or 'above'
+                } else {
+                    newTask.weeklyProgress = Array(7).fill('');
+                }
+                
+                data.weekly.push(newTask);
+                goalInput.value = '';
+                dailyGoalInput.value = '';
+            } else {
+                // Monthly/Yearly tasks
+                newTask.completed = false;
+                data[view].push(newTask);
+            }
+            
+            input.value = '';
+            save();
+            render(true); // Update progress report when adding tasks
+        }
+
+        function confirmDelete(id) { deleteId = id; render(); }
+        function cancelDelete() { deleteId = null; render(); }
+        function deleteTask(id) {
+            const task = data[view].find(t => t.id === id);
+            if (task) {
+                deletedCategories.push({
+                    date: new Date().toISOString().split('T')[0],
+                    view: view,
+                    task: JSON.parse(JSON.stringify(task))
+                });
+            }
+            data[view] = data[view].filter(t => t.id !== id);
+            deleteId = null;
+            save();
+            render();
+        }
+        
+        function restoreCategory(idx) {
+            const deleted = deletedCategories[idx];
+            if (deleted) {
+                data[deleted.view].push(deleted.task);
+                deletedCategories.splice(idx, 1);
+                save();
+                render();
+            }
+        }
+        
+        function permanentlyDeleteCategory(idx) {
+            deletedCategories.splice(idx, 1);
+            save();
+            render();
+        }
+
+        function confirmDeleteArchive(idx) { deleteArchiveIdx = idx; render(); }
+        function cancelDeleteArchive() { deleteArchiveIdx = null; render(); }
+        function deleteArchive(idx) {
+            archived.splice(idx, 1);
+            deleteArchiveIdx = null;
+            save();
+            render();
+        }
+
+        function viewArchive(idx) {
+            const archive = archived[idx];
+            const modal = document.getElementById('archiveModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = `${archive.type.toUpperCase()} - ${archive.date}`;
+if (archive.type === 'weekly') {
+            let bodyHTML = archive.data.map(task => {
+                let content = `<div style="margin-bottom:20px;padding:15px;background:#f0fdf4;border-radius:8px;">
+                    <div style="font-weight:600;margin-bottom:10px;">${task.text}</div>`;
+                
+                if (task.weeklyProgress) {
+                    content += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;">';
+                    for (let i = 0; i < 7; i++) {
+                        const val = task.weeklyProgress[i];
+                        const displayVal = typeof val === 'boolean' ? (val ? '✓' : '○') : (val || '-');
+                        content += `<div style="text-align:center;padding:5px;background:white;border-radius:4px;">
+                            <div style="font-size:0.75rem;color:#047857;">${days[i]}</div>
+                            <div style="font-size:0.9rem;">${displayVal}</div>
+                        </div>`;
+                    }
+                    content += '</div>';
+                }
+                
+                if (task.notes) {
+                    content += `<div style="margin-top:10px;padding:8px;background:#fef3c7;border-radius:4px;font-size:0.9rem;">${task.notes}</div>`;
+                }
+                
+                content += '</div>';
+                return content;
+            }).join('');
+            
+            // Add health notes if present
+            if (archive.healthNotes) {
+                bodyHTML += `<div style="margin-top:20px;padding:15px;background:linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);border:2px solid #f59e0b;border-radius:8px;">
+                    <div style="font-weight:700;color:#92400e;font-size:1.1rem;margin-bottom:10px;">🏥 Health Notes</div>
+                    <div style="color:#78350f;font-size:0.95rem;white-space:pre-wrap;">${archive.healthNotes}</div>
+                </div>`;
+            }
+            
+            modalBody.innerHTML = bodyHTML;
+        } else {
+            modalBody.innerHTML = archive.data.map(task => {
+                const checked = task.completed ? '✓' : '○';
+                return `<div style="margin-bottom:15px;padding:10px;background:#f0fdf4;border-radius:8px;">
+                    <div><span style="font-size:1.2rem;margin-right:10px;">${checked}</span><span style="font-weight:600;">${task.text}</span></div>
+                    ${task.notes ? `<div style="margin-top:8px;padding:8px;background:#fef3c7;border-radius:4px;font-size:0.9rem;">${task.notes}</div>` : ''}
+                </div>`;
+            }).join('');
+        }
+        
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('archiveModal').classList.remove('active');
+    }
+
+    function toggleCheck(taskId, dayIdx) {
+        const t = data.weekly.find(t => t.id === taskId);
+        if (!t) return;
+        t.weeklyProgress[dayIdx] = !t.weeklyProgress[dayIdx];
+        save();
+        
+        // Just update stats, don't re-render everything
+        const stats = calculateStats(t);
+        const enc = getEncouragement(t);
+        const taskEl = document.querySelector(`input[onchange*="toggleCheck(${taskId},${dayIdx}"]`)?.closest('.task');
+        if (taskEl) {
+            const statsEl = taskEl.querySelector('.stat-value');
+            const encEl = taskEl.querySelector('.encouragement');
+            if (statsEl) statsEl.textContent = stats.value;
+            if (encEl) {
+                encEl.textContent = enc.text;
+                encEl.className = 'encouragement ' + enc.className;
+            }
+        }
+    }
+
+    function updateInput(taskId, dayIdx, val, element) {
+        const t = data.weekly.find(t => t.id === taskId);
+        if (!t) return;
+        t.weeklyProgress[dayIdx] = val;
+        save();
+        
+        // Update stats display
+        const stats = calculateStats(t);
+        const enc = getEncouragement(t);
+        const taskEl = element?.closest('.task');
+        if (taskEl) {
+            const statsEl = taskEl.querySelector('.stat-value');
+            const encEl = taskEl.querySelector('.encouragement');
+            if (statsEl) statsEl.textContent = stats.value;
+            if (encEl) {
+                encEl.textContent = enc.text;
+                encEl.className = 'encouragement ' + enc.className;
+            }
+            
+            // Update the indicator for this specific day
+            const indicatorDiv = element?.parentElement?.querySelector('div:last-child');
+            if (indicatorDiv && t.type !== 'checkbox' && t.type !== 'friendship') {
+                // Recalculate indicator based on type
+                let ind = '';
+                if (t.type === 'screen-time') {
+                    const min = parseTime(val) * 60;
+                    if (val) {
+                        if (min >= 0 && min <= 90) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                        else if (min > 90 && min <= 180) ind = '<span class="indicator" style="color:#d97706">-</span>';
+                        else if (min > 180) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                    }
+                } else if (t.type === 'sleep') {
+                    const h = parseTime(val);
+                    if (h === 0 && val) {
+                        ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                    } else if (h > 0) {
+                        const ok = h >= 7 && h <= 10;
+                        ind = ok ? '<span class="indicator" style="color:#059669">✓</span>' : '<span class="indicator" style="color:#dc2626">✗</span>';
+                    }
+                } else if (t.type === 'weekly-total') {
+                    const amount = parseNumber(val);
+                    if (val !== '' && val !== null && val !== undefined) {
+                        const direction = t.goalDirection || 'below';
+                        if (direction === 'below') {
+                            if (amount >= 0 && amount <= t.dailyGoal) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                            else if (amount > t.dailyGoal) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                        } else {
+                            if (amount === 0) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                            else if (amount >= t.dailyGoal) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                            else if (amount > 0 && amount < t.dailyGoal) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                        }
+                    }
+                } else if (t.type === 'drinks') {
+                    const d = parseNumber(val);
+                    if (val !== '' && val !== null && val !== undefined) {
+                        if (d >= 0 && d <= 3) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                        else if (d > 3) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                    }
+                } else if (t.type === 'time-input') {
+                    // No indicator for time-input
+                }
+                indicatorDiv.innerHTML = ind;
+            }
+        }
+    }
+
+    function updateNotes(taskId, val, element) {
+        const t = data[view].find(t => t.id === taskId);
+        if (!t) return;
+        t.notes = val;
+        
+        // Auto-resize textarea
+        if (element) {
+            element.style.height = 'auto';
+            element.style.height = (element.scrollHeight) + 'px';
+        }
+        
+        save();
+    }
+    
+    function autoResizeTextarea(element) {
+        element.style.height = 'auto';
+        element.style.height = (element.scrollHeight) + 'px';
+    }
+
+    function toggleDone(id) {
+        const t = data[view].find(t => t.id === id);
+        if (!t) return;
+        t.completed = !t.completed;
+        save();
+        render();
+    }
+
+    function toggleMultiCheck(taskId, subIdx) {
+        const t = data[view].find(t => t.id === taskId);
+        if (!t || !t.completed) return;
+        t.completed[subIdx] = !t.completed[subIdx];
+        save();
+        render();
+    }
+
+    function archiveCurrentView() {
+        if (view === 'archive') return;
+        const date = new Date().toISOString().split('T')[0];
+        
+        // Include health notes when archiving weekly
+        const archiveData = {
+            date: date,
+            type: view,
+            data: JSON.parse(JSON.stringify(data[view]))
+        };
+        
+        if (view === 'weekly') {
+            archiveData.healthNotes = healthNotes;
+        }
+        
+        archived.push(archiveData);
+        
+        if (view === 'weekly') {
+            data.weekly.forEach(t => {
+                t.weeklyProgress = Array(7).fill(t.type==='checkbox'||t.type==='friendship'?false:'');
+                t.notes = '';
+            });
+            healthNotes = ''; // Clear health notes after archiving
+        } else {
+            data[view].forEach(t => {
+                if (t.type==='multi-checkbox') t.completed = Array(t.subItems.length).fill(false);
+                else t.completed = false;
+                t.notes = '';
+            });
+        }
+        save();
+        alert('✅ Archived successfully!');
+        render(true);
+    }
+    
+    function backupData() {
+        const backup = {
+            data: data,
+            archived: archived,
+            deletedCategories: deletedCategories,
+            healthNotes: healthNotes,
+            backupDate: new Date().toISOString()
+        };
+        
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `growth-tracker-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('✅ Backup downloaded! Keep this file safe.');
+    }
+    
+    function restoreData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const backup = JSON.parse(e.target.result);
+                
+                if (confirm('⚠️ This will replace all current data. Are you sure?')) {
+                    data = backup.data;
+                    archived = backup.archived || [];
+                    deletedCategories = backup.deletedCategories || [];
+                    healthNotes = backup.healthNotes || '';
+                    save();
+                    render(true);
+                    alert('✅ Data restored successfully!');
+                }
+            } catch (err) {
+                alert('❌ Error: Invalid backup file');
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = ''; // Reset input
+    }
+
+    let draggedIdx = null;
+    
+    function refreshProgressReport() {
+        const rep = document.getElementById('progressReport');
+        rep.innerHTML = '<div style="text-align:center;padding:20px;color:#6b7280;">Generating report...</div>';
+        setTimeout(() => {
+            rep.innerHTML = generateProgressReport();
+        }, 100);
+    }
+    
+    function handleDragStart(e, idx) {
+        draggedIdx = idx;
+        e.target.style.opacity = '0.4';
+    }
+    
+    function handleDragOver(e) {
+        if (e.preventDefault) {
+            e.preventDefault();
+        }
+        e.dataTransfer.dropEffect = 'move';
+        return false;
+    }
+    
+    function handleDrop(e, dropIdx) {
+        if (e.stopPropagation) {
+            e.stopPropagation();
+        }
+        
+        if (draggedIdx !== null && draggedIdx !== dropIdx) {
+            const draggedItem = data.weekly[draggedIdx];
+            data.weekly.splice(draggedIdx, 1);
+            
+            if (dropIdx > draggedIdx) {
+                data.weekly.splice(dropIdx - 1, 0, draggedItem);
+            } else {
+                data.weekly.splice(dropIdx, 0, draggedItem);
+            }
+            
+            save();
+            render();
+        }
+        
+        return false;
+    }
+    
+    function handleDragEnd(e) {
+        e.target.style.opacity = '1';
+        draggedIdx = null;
+    }
+    
+    function render(updateProgressReport = false) {
+        const list = document.getElementById('taskList');
+        const rep = document.getElementById('progressReport');
+        const repSection = document.getElementById('progressReportSection');
+        
+        // Show progress report section only on weekly view
+        if (repSection) {
+            repSection.style.display = view === 'weekly' ? 'block' : 'none';
+        }
+        
+        // Only regenerate progress report when explicitly requested (button click)
+        // This prevents mobile freezing from heavy calculations
+        if (updateProgressReport && view === 'weekly') {
+            rep.innerHTML = generateProgressReport();
+        } else if (view !== 'weekly') {
+            rep.innerHTML = ''; // Clear report on other views
+        }
+
+        if (view === 'archive') {
+            let html = '';
+            
+            // Deleted categories section
+            if (deletedCategories.length > 0) {
+                html += '<div style="background: rgba(254, 242, 242, 0.95); padding: 20px; border-radius: 12px; border: 2px solid #dc2626; margin-bottom: 20px;">';
+                html += '<h3 style="color: #991b1b; margin-bottom: 15px;">🗑️ Recently Deleted Categories</h3>';
+                html += deletedCategories.slice().reverse().map((d, revIdx) => {
+                    const idx = deletedCategories.length - 1 - revIdx;
+                    return `<div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; border: 2px solid #fca5a5;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <div style="font-weight: 700; color: #991b1b;">${d.task.text}</div>
+                                <div style="font-size: 0.85rem; color: #6b7280; margin-top: 4px;">${d.view.toUpperCase()} - Deleted on ${d.date}</div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="view-btn" onclick="restoreCategory(${idx})" style="background: #059669;">♻️ Restore</button>
+                                <button class="delete-btn" onclick="permanentlyDeleteCategory(${idx})">🗑️ Delete Forever</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+                html += '</div>';
+            }
+            
+            // Archived data section
+            if (archived.length === 0 && deletedCategories.length === 0) {
+                list.innerHTML = '<div style="text-align:center;padding:40px;color:#6b7280;">No archived or deleted data yet.</div>';
+            } else {
+                if (archived.length > 0) {
+                    html += '<h3 style="color: #065f46; margin-bottom: 15px;">📦 Archived Weeks</h3>';
+                    html += archived.slice().reverse().map((a, revIdx) => {
+                        const idx = archived.length - 1 - revIdx;
+                        let delHTML = '';
+                        if (deleteArchiveIdx === idx) {
+                            delHTML = `<div class="delete-confirm"><div class="confirm-title"><span>⚠️</span><span>Are you sure you want to delete this archive?</span></div>
+                                <div class="confirm-buttons"><button class="delete-btn" onclick="deleteArchive(${idx})">Yes, Delete</button><button onclick="cancelDeleteArchive()">Cancel</button></div></div>`;
+                        }
+                        return `<div class="archive-item">${delHTML}<div class="archive-header">
+                            <div><div class="archive-title">${a.type.toUpperCase()}</div><div class="archive-date">${a.date} - ${a.data.length} tasks</div></div>
+                            <div style="display:flex;gap:10px;">
+                                <button class="view-btn" onclick="viewArchive(${idx})">👁️ View</button>
+                                <button class="delete-btn" onclick="confirmDeleteArchive(${idx})">🗑️ Delete</button>
+                            </div>
+                        </div></div>`;
+                    }).join('');
+                }
+                list.innerHTML = html;
+            }
+            return;
+        }
+
+        const tasks = data[view];
+        if (!tasks || tasks.length === 0) {
+            list.innerHTML = '<div style="text-align:center;padding:40px;color:#6b7280;">No tasks yet.</div>';
+            return;
+        }
+
+        if (view === 'weekly') {
+            list.innerHTML = tasks.map((task, taskIdx) => {
+                const stats = calculateStats(task);
+                const enc = getEncouragement(task);
+                let delHTML = '';
+                if (deleteId === task.id) {
+                    delHTML = `<div class="delete-confirm"><div class="confirm-title"><span>⚠️</span><span>Are you sure you want to delete this category?</span></div>
+                        <div class="confirm-buttons"><button class="delete-btn" onclick="deleteTask(${task.id})">Yes, Delete</button><button onclick="cancelDelete()">Cancel</button></div></div>`;
+                }
+                let dayHTML = '';
+                for (let i = 0; i < 7; i++) {
+                    if (task.type === 'checkbox' || task.type === 'friendship') {
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="checkbox" ${task.weeklyProgress[i]?'checked':''} onchange="toggleCheck(${task.id},${i})"></div>`;
+                    } else if (task.type === 'screen-time') {
+                        const val = task.weeklyProgress[i];
+                        const min = parseTime(val) * 60;
+                        let ind = '';
+                        if (val) {
+                            if (min >= 0 && min <= 90) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                            else if (min > 90 && min <= 180) ind = '<span class="indicator" style="color:#d97706">-</span>';
+                            else if (min > 180) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                        }
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="text" class="small-input" value="${val||''}" placeholder="90m" onchange="updateInput(${task.id},${i},this.value,this)"><div>${ind}</div></div>`;
+                    } else if (task.type === 'sleep') {
+                        const h = parseTime(task.weeklyProgress[i]);
+                        let ind = '';
+                        if (h === 0 && task.weeklyProgress[i]) {
+                            ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                        } else if (h > 0) {
+                            const ok = h >= 7 && h <= 10;
+                            ind = ok ? '<span class="indicator" style="color:#059669">✓</span>' : '<span class="indicator" style="color:#dc2626">✗</span>';
+                        }
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="text" class="small-input" value="${task.weeklyProgress[i]||''}" placeholder="8h" onchange="updateInput(${task.id},${i},this.value,this)"><div>${ind}</div></div>`;
+                    } else if (task.type === 'weekly-total') {
+                        const val = task.weeklyProgress[i];
+                        const amount = parseNumber(val);
+                        let ind = '';
+                        if (val !== '' && val !== null && val !== undefined) {
+                            const direction = task.goalDirection || 'below'; // default to 'below' for old tasks
+                            if (direction === 'below') {
+                                // Good if staying below goal (like drinks)
+                                if (amount >= 0 && amount <= task.dailyGoal) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                                else if (amount > task.dailyGoal) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                            } else {
+                                // Good if exceeding goal (like exercise)
+                                if (amount === 0) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                                else if (amount >= task.dailyGoal) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                                else if (amount > 0 && amount < task.dailyGoal) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                            }
+                        }
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="text" class="small-input" value="${val||''}" placeholder="0" onchange="updateInput(${task.id},${i},this.value,this)"><div>${ind}</div></div>`;
+                    } else if (task.type === 'drinks') {
+                        const val = task.weeklyProgress[i];
+                        const d = parseNumber(val);
+                        let ind = '';
+                        if (val !== '' && val !== null && val !== undefined) {
+                            if (d >= 0 && d <= 3) ind = '<span class="indicator" style="color:#059669">✓</span>';
+                            else if (d > 3) ind = '<span class="indicator" style="color:#dc2626">✗</span>';
+                        }
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="text" class="small-input" value="${val||''}" placeholder="0" onchange="updateInput(${task.id},${i},this.value,this)"><div>${ind}</div></div>`;
+                    } else {
+                        dayHTML += `<div class="day-box"><div class="day-label">${days[i]}</div><input type="text" class="small-input" value="${task.weeklyProgress[i]||''}" placeholder="0h" onchange="updateInput(${task.id},${i},this.value,this)"></div>`;
+                    }
+                }
+                return `<div class="task" draggable="true" ondragstart="handleDragStart(event, ${taskIdx})" ondragover="handleDragOver(event)" ondrop="handleDrop(event, ${taskIdx})" ondragend="handleDragEnd(event)">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="cursor: move; font-size: 1.2rem; color: #6b7280; user-select: none;" title="Drag to reorder">⋮⋮</div>
+                        <div style="flex: 1;">
+                            ${delHTML}
+                            <div class="task-header">
+                                <div class="task-text">${task.text}</div>
+                                <div class="task-stats"><span class="stat-value">${stats.value}</span><span class="encouragement ${enc.className}">${enc.text}</span></div>
+                                <button class="delete-btn" onclick="confirmDelete(${task.id})">🗑️</button>
+                            </div>
+                            <div class="task-details">
+                                <div class="days-grid">${dayHTML}</div>
+                                <div class="notes-section"><div class="notes-header">📝 Notes</div><textarea rows="2" oninput="autoResizeTextarea(this); updateNotes(${task.id},this.value,this)" placeholder="Add your notes here...">${task.notes||''}</textarea></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            
+            // Add Health Notes section at the end for weekly view
+            list.innerHTML += `
+                <div class="task" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; margin-top: 20px;">
+                    <div style="padding: 10px;">
+                        <div style="font-weight: 700; color: #92400e; font-size: 1.1rem; margin-bottom: 10px;">🏥 Health Notes</div>
+                        <div style="color: #78350f; font-size: 0.85rem; margin-bottom: 8px;">Track any health symptoms, medications, or observations this week</div>
+                        <textarea 
+                            style="width: 100%; min-height: 80px; padding: 12px; border: 2px solid #f59e0b; border-radius: 8px; font-family: inherit; font-size: 0.95rem; background: white;"
+                            oninput="autoResizeTextarea(this); healthNotes = this.value; save();"
+                            placeholder="Example: Headache on Tuesday, took ibuprofen. Felt tired all week. Started new vitamin regimen..."
+                        >${healthNotes}</textarea>
+                    </div>
+                </div>`;
+        } else {
+            list.innerHTML = tasks.map(task => {
+                let delHTML = '';
+                if (deleteId === task.id) {
+                    delHTML = `<div class="delete-confirm"><div class="confirm-title"><span>⚠️</span><span>Are you sure you want to delete this category?</span></div>
+                        <div class="confirm-buttons"><button class="delete-btn" onclick="deleteTask(${task.id})">Yes, Delete</button><button onclick="cancelDelete()">Cancel</button></div></div>`;
+                }
+                let cbHTML = '';
+                if (task.type === 'multi-checkbox') {
+                    cbHTML = `<div class="multi-checkbox">${task.subItems.map((item,idx) => 
+                        `<input type="checkbox" ${task.completed[idx]?'checked':''} onchange="toggleMultiCheck(${task.id},${idx})">`
+                    ).join('')}</div>`;
+                } else {
+                    cbHTML = `<input type="checkbox" ${task.completed?'checked':''} onchange="toggleDone(${task.id})">`;
+                }
+                return `<div class="task">${delHTML}<div class="task-header">${cbHTML}<div class="task-text" style="${task.completed&&task.type!=='multi-checkbox'?'text-decoration:line-through;opacity:0.6;':''}">${task.text}${task.type==='multi-checkbox'?`: ${task.subItems.join(', ')}`:''}</div><button class="delete-btn" onclick="confirmDelete(${task.id})">🗑️</button></div><div class="notes-section"><div class="notes-header">📝 Notes</div><textarea rows="2" onchange="updateNotes(${task.id},this.value)" placeholder="Add your notes here...">${task.notes||''}</textarea></div></div>`;
+            }).join('');
+        }
+    }
+
+    window.onload = function() {
+        load();
+        
+        // Initialize task type selector
+        const typeSelector = document.getElementById('taskTypeSelector');
+        if (typeSelector) {
+            typeSelector.addEventListener('change', updateGoalInputVisibility);
+            
+            // Show selector on initial load since we start on weekly view
+            typeSelector.style.display = 'block';
+            updateGoalInputVisibility();
+        }
+        
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7CiAgICBzZWxmLnNraXBXYWl0aW5nKCk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4gewogICAgc2VsZi5jbGllbnRzLmNsYWltKCk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogICAgZS5yZXNwb25kV2l0aCgKICAgICAgICBmZXRjaChlLnJlcXVlc3QpLmNhdGNoKCgpID0+IGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpKQogICAgKTsKfSk7').catch(() => {});
+        }
+    };
+    
+    // Removed auto-save interval - only saves when you make changes
+    // This prevents mobile freezing from constant saves
+    
+    window.addEventListener('click', (e) => {
+        if (e.target.id === 'archiveModal') {
+            closeModal();
+        }
+    });
+	</script>
+</body>
+</html>
